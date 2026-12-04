@@ -1,0 +1,7 @@
+# SERVER ONLY — production secrets belong in Cloudflare's secret manager.
+# The offline API has its own loopback-only test configuration.
+# Wrangler sets the approved public CORS origin in wrangler.jsonc.
+DEMO_ENABLED=false
+DEMO_EXPIRES_AT=
+IP_HASH_KEY=
+QUOTA_INIT_TOKEN=

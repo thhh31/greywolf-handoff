@@ -1,0 +1,13 @@
+**/node_modules
+dist
+.wrangler
+playwright-report
+test-results
+public/pdfjs
+docs/local
+docs/*
+!docs/worklog.md
+.agents/
+AGENTS.md
+evals/
+package-lock.json
