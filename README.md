@@ -2,7 +2,7 @@
 
 Wczytaj PDF, sprawdź podsumowanie i pobierz uporządkowane dane w JSON. Interfejs jest po polsku, a treść analizy zachowuje dominujący język dokumentu. Projekt powstał w ramach zadania rekrutacyjnego Greywolf Group.
 
-**Demo publiczne oczekuje na wdrożenie.** Planowany adres to [thhh31.github.io/greywolf-handoff](https://thhh31.github.io/greywolf-handoff/).
+**Demo** [thhh31.github.io/greywolf-handoff](https://thhh31.github.io/greywolf-handoff/)
 
 ![Wynik analizy niezależnej faktury testowej z ostrzeżeniem o stronie bez tekstu](docs/screenshot.png)
 
@@ -33,7 +33,7 @@ Otwórz [aplikację lokalną](http://127.0.0.1:5173/) i wczytaj na przykład `te
 - 10 MB (10 000 000 bajtów), 80 stron i 80 000 znaków odczytanego tekstu. API przyjmuje do 256 KiB i stosuje konserwatywną granicę 96 000 tokenów wejścia wraz z instrukcją i schematem. Limit wyjścia to 2048 tokenów, a czas API to 27 sekund. Przekroczenie limitu kończy analizę komunikatem.
 - Trzy analizy na IP w minucie UTC, dziesięć na IP dziennie i dwie aktywne rezerwacje globalnie. Każda próba modelu wlicza się do limitów 40 wywołań i 8000 neuronów dziennie UTC oraz 640 wywołań i 128 000 neuronów w całym okresie demo. Rezerwacja uwzględnia rzeczywisty rozmiar żądania i pełny limit wyjścia. Opublikowany limit Workers AI Free to 10 000 neuronów na dobę, współdzielonych przez konto. [Cennik Workers AI](https://developers.cloudflare.com/workers-ai/platform/pricing/)
 - Aplikacja odczytuje warstwę tekstową. Dokument bez odczytanych stron wymaga kopii z tekstem. Formularz informuje o ograniczonej analizie, jeśli część stron jest pusta lub zawiera wyłącznie obraz. Układ tabel i kolumn może różnić się od kolejności tekstu w pliku.
-- Walidacja sprawdza format i liczność, a ocenę zgodności z dokumentem stanowią odrębne testy. Jakość modelu i docelowy czas poniżej 30 sekund wymagają pomiaru na rzeczywistym wdrożeniu. OCR, historia i podział długich dokumentów pozostają poza tym zakresem.
+- Walidacja sprawdza format i liczność. Rzeczywista analiza syntetycznego PDF-u z trzema stronami trwała 13,12 s w publicznym teście. Część ponownych prób osiągnęła limit czasu API. W bieżącej wersji model pominął niektóre kwoty w umowie testowej i błędnie oznaczył angielski raport jako umowę. OCR, historia i podział długich dokumentów pozostają poza tym zakresem. [Wyniki oceny](docs/worklog.md#final-gemma-4-evaluation)
 
 ## Testy
 
@@ -51,7 +51,9 @@ npm run worker:build
 
 Vitest sprawdza kontrakt, walidację API i transakcje lokalnego Durable Object. Playwright sprawdza aplikację wraz z PDF.js, lokalnym Workerem i pobieraniem pliku. Zestawy testowe działają bez konta Cloudflare. Dokumenty i generator opisuje [specyfikacja fikstur](evals/synthetic-fixtures.md). Wyniki i stan akceptacji znajdują się w [dzienniku prac](docs/worklog.md).
 
-## Wdrożenie po zatwierdzeniu
+## Konfiguracja wdrożenia
+
+Frontend działa na GitHub Pages, a API na Cloudflare Workers Free pod adresem `https://pdf-insight.sudvasil8.workers.dev`. Wygaśnięcie analiz ustawiono na 19 grudnia 2026 o 00:00 UTC.
 
 1. Potwierdź dostęp do stałego konta **Cloudflare Workers Free**, zapas dziennego limitu Workers AI i poddomenę `workers.dev`. Do pierwszego wdrożenia potrzebny jest członek konta z uprawnieniem do tworzenia Workerów. Uruchom `npx wrangler login --use-keyring`, potwierdź OAuth w przeglądarce i sprawdź konto przez `npx wrangler whoami`. Przy wielu kontach wskaż zatwierdzony `CLOUDFLARE_ACCOUNT_ID`. [Uwierzytelnianie](https://developers.cloudflare.com/workers/wrangler/commands/general/#login) · [Uprawnienia](https://developers.cloudflare.com/workers/authorization/workers/) · [Domena](https://developers.cloudflare.com/workers/configuration/routing/workers-dev/)
 2. Po zatwierdzeniu zasobów uruchom `npx wrangler deploy` z głównego katalogu. Konfiguracja publikuje wyłączony Worker i tworzy przestrzeń SQLite. Ustaw `IP_HASH_KEY` i `QUOTA_INIT_TOKEN` w Workera przez `npx wrangler secret put NAZWA`, z osobnymi, losowymi wartościami (np. `openssl rand -hex 32`). Wywołaj `POST /internal/initialize-quota` z nagłówkiem `Authorization: Bearer …` na rzeczywistym originie Workera. Oczekiwany status to `204`. Wywołanie nie zeruje istniejącego licznika. Po udanej inicjalizacji usuń jednorazowy sekret przez `npx wrangler secret delete QUOTA_INIT_TOKEN`. Workers AI korzysta z powiązania `AI` wewnątrz Workera. [Sekrety Workera](https://developers.cloudflare.com/workers/configuration/secrets/) · [Polecenia wdrożenia](https://developers.cloudflare.com/workers/wrangler/commands/workers/#deploy)

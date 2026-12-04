@@ -21,7 +21,7 @@ Implementacja, weryfikacja offline i ocena na żywo z Gemma 4. Szczegóły uruch
 - Pierwsze sprawdzenie plików użyło w pętli nazwy `path`, która w zsh modyfikuje `PATH`. Po zmianie nazwy zmiennej ponowne sprawdzenie potwierdziło dostępność narzędzi Pythona i początkowy brak obu załączników w folderze projektu.
 - Pierwszy typecheck wykazał, że PDF.js 6.5 nie eksportuje `TextContent` z głównego modułu, a deklaracja konstruktora `PDFWorker` nie przyjmuje `Worker`. Typ tekstu wyprowadzono z sygnatury `getTextContent`, a port przekazano przez typowaną metodę `PDFWorker.create`. Typecheck i rzeczywisty worker w Playwright przeszły ponownie.
 - Niepoprawny stan licznika wywołał wyjątki Zod po stronie RPC i błąd testów workerd pomimo poprawnych asercji. Licznik zwraca teraz jawny stan niedostępności, a wywołanie modelu pozostaje zablokowane. Ponowny Vitest przeszedł bez wyjątków nieobsłużonych.
-- Pierwsza analiza umowy pominęła część kwot brutto i VAT, a model sklasyfikował angielski raport jako umowę. Wersja 2 instrukcji opisuje znaczenia typów i oddziela selektywne podsumowanie od ekstrakcji wszystkich istotnych, jawnie podanych kwot. Dane źródłowe i wyniki dokumentu rekrutera przechowywano lokalnie na potrzeby sprawdzenia.
+- Pierwsza analiza umowy pominęła część kwot brutto i VAT, a model sklasyfikował angielski raport jako umowę. Kolejne wersje instrukcji dodawały definicje typów i wyraźniej wymagały oddzielnych kwot. W kilku próbach osiągnięto limit czasu. Przywróciłem wersję, która zwróciła poprawny schemat dla wszystkich czterech dokumentów, i zapisałem pozostałe ograniczenia. Dane źródłowe i wynik dokumentu rekrutera przechowywano lokalnie na potrzeby sprawdzenia.
 
 ## Weryfikacja i zrozumienie kodu
 

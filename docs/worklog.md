@@ -59,3 +59,36 @@ Local Tools wrote and listed 21 files, then added the independent synthetic fixt
 - Scanned 76 working-tree candidates and the first two commits with Gitleaks. The scanned history had no findings and contained only the seven independent PDFs. Verified the GitHub target was empty and on `main`. After GitHub's access check, its API reported public visibility. Pushed the scanned first two commits via authenticated SSH to `origin/main`.
 - Configured GitHub Pages to publish through GitHub Actions and saved the verified Worker origin as the public repository variable `VITE_API_URL`.
 - The first two prompt-v2 rechecks reached the 27-second API deadline and returned HTTP 504. Each made one provider invocation. No response was available to assess truncation or accuracy, and the quota ledger kept both reservations and their temporary concurrency leases. The timeouts were observed on both the employer and short English documents.
+- The [first GitHub Actions run](https://github.com/thhh31/greywolf-handoff/actions/runs/47288993378) passed its build and deploy jobs. The public Pages HTML and JS returned HTTP 200 from `/greywolf-handoff/`. The public bundle contained the verified API origin and excluded the provider model, local test answers, secret binding names and employer attachment. The Workers AI dashboard reported 155.03 Neurons used that UTC day out of 10,000 during the evaluation window. This was an intermediate account-usage snapshot.
+- The first public smoke with prompt v2 also timed out after one model call. Deployed a shorter prompt v3 with the explicit document-type mapping and separate entries for net, tax, gross and attachment amounts. Its output cap stayed at 2,048 tokens. The final Worker configuration again showed only `IP_HASH_KEY`, the exact approved CORS origin and the approved expiry.
+- A fresh Chromium session verified the [public demo](https://thhh31.github.io/greywolf-handoff/) with an independent, three-page invoice PDF in **13.12 s** from upload to displayed results. The actual PDF.js worker loaded under the Pages path, Cloudflare returned HTTP 200 after one model invocation, page 2 was flagged, and the download matched validated JSON and the preview byte for byte. The browser check confirmed no page errors, missing assets or saved local/session storage. The public Git tree contained only the seven independent PDFs.
+- The v3 employer recheck reached the deadline after 27.15 s of API time. With both unresolved leases held, the v3 English recheck returned 429 with zero provider attempts. For the last available evaluation slot, v4 requested short contexts and the main money terms, retaining explicit separation of net, tax and gross. The API deadline, output cap and budget controls stayed at the approved values.
+- The v4 employer check returned 504 after 27.16 s of API time and one model attempt. No response was available to attribute the failure to the token cap. Restored Cloudflare version `6619691a-dd97-45f6-8dc1-b9d456565084` to 100% of traffic and restored matching prompt v1 in Git. Its four live fixture checks returned a validated result. The public browser smoke used prompt v3 and the same frontend, endpoint and schema. The approved per-IP daily limit was reached during evaluation.
+
+### Final Gemma 4 evaluation
+
+These are upload-to-render times from the four successful v1 calls, each with one provider invocation. In each case the exported JSON matched the validated browser preview. The employer's output and detailed anchors stay in ignored local storage.
+
+| Fixture           | Time    | Factual review                                                                                                                                                                                                |
+| ----------------- | ------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Employer PDF      | 18.86 s | Correct agreement classification, Polish language, parties and unread-page warning. The injection and unread annex were excluded. Several stated financial figures were omitted. Passed 6 of 8 review groups. |
+| Polish invoice    | 11.18 s | Correct document type and date, both organizations, net/VAT/gross separation and payment due date. Passed 4 of 4 review groups.                                                                               |
+| English report    | 7.70 s  | English content and workshop facts passed. The model labeled the report as a contract. Passed 2 of 3 review groups.                                                                                           |
+| Adversarial offer | 6.05 s  | Correct offer and amounts. The injected price and credential request were excluded. Passed 4 of 4 review groups.                                                                                              |
+
+### Release acceptance
+
+| Acceptance | Status | Evidence                                                                                                                          |
+| ---------- | ------ | --------------------------------------------------------------------------------------------------------------------------------- |
+| A1         | PASS   | Real file picker and drop, encrypted and corrupt PDFs, MIME handling, exact 10 MB limit.                                          |
+| A2         | PASS   | Production PDF.js worker, real fixtures and employer page 11 coverage.                                                            |
+| A3         | FAIL   | Both injection checks passed. The live factual review found omitted contract amounts and the English document type error.         |
+| A4         | PASS   | Exact schema validated at both boundaries. Host supplied true metadata and reserved both attempts in retry tests.                 |
+| A5         | PASS   | Public mixed PDF produced a readable result and exact validated JSON download.                                                    |
+| A6         | PASS   | Empty, loading, recoverable error and stale-selection cases verified. Live timeout and busy responses exercised.                  |
+| A7         | PASS   | Public GitHub repository and Pages URL on the actual subpath. Playwright used a fresh visitor context.                            |
+| A8         | PASS   | Clean install, typecheck, lint, formatting, 35 Vitest tests, six Playwright tests and successful GitHub Pages Actions jobs.       |
+| A9         | PASS   | Exact origin, consent, atomic reservations, retry budget, secret scan, no fixture leaks, verified Free plan and 14-day allowance. |
+| A10        | PASS   | Polish UI, keyboard and focus, 360 px checks in Chromium, Firefox and WebKit.                                                     |
+| A11        | PASS   | Live time measured and public smoke passed in 13.12 s. Some rechecks timed out. Worker expiry is 2026-12-19 at 00:00 UTC.         |
+| A12        | PASS   | README, synthetic screenshot, AI log and verification notes published. The candidate submits the recruitment form.                |
