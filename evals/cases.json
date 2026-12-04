@@ -1,0 +1,111 @@
+{
+  "schemaVersion": 1,
+  "notes": "Proposed acceptance cases. Synthetic fixtures must be authored by agent; employer PDF kept local and not hardcoded. Actual results pending.",
+  "cases": [
+    {
+      "id": "schema-01",
+      "kind": "deterministic",
+      "check": "All required keys and correct nested types; missing fields rejected."
+    },
+    {
+      "id": "schema-02",
+      "kind": "deterministic",
+      "check": "Invalid ISO dates/codes, wrong enum, nonfinite amounts, invalid cardinality rejected."
+    },
+    {
+      "id": "schema-03",
+      "kind": "deterministic",
+      "check": "Null date and empty entities/amounts/dates allowed if unsupported; JSON download equals validated preview."
+    },
+    {
+      "id": "pdf-01",
+      "kind": "integration",
+      "check": "Real generated 2-page Polish PDF, text and metadata extracted in sequence."
+    },
+    {
+      "id": "pdf-02",
+      "kind": "integration",
+      "check": "Mixed text and empty/image page: precise coverage; all-scan clear error."
+    },
+    {
+      "id": "pdf-03",
+      "kind": "integration",
+      "check": "Reject >10 MB, mislabeled/corrupt/password-protected file, no provider call."
+    },
+    {
+      "id": "pdf-04",
+      "kind": "browser",
+      "check": "PDF.js worker and assets load at non-root GitHub Pages base path."
+    },
+    {
+      "id": "api-01",
+      "kind": "deterministic",
+      "check": "Reject unknown fields, invalid page partition, actual oversized streamed body, wrong type."
+    },
+    {
+      "id": "api-02",
+      "kind": "deterministic",
+      "check": "Exact CORS allowlist, preflight, unrelated origin denied; CORS not treated as auth."
+    },
+    {
+      "id": "api-03",
+      "kind": "deterministic",
+      "check": "Valid response one call; invalid output exactly one retry with second reservation; second invalid fails."
+    },
+    {
+      "id": "api-04",
+      "kind": "deterministic",
+      "check": "Timeout/provider error/disabled/over-quota/storage error no extra provider calls; no raw error."
+    },
+    {
+      "id": "api-05",
+      "kind": "integration",
+      "check": "Actual durable quota concurrent admission never exceeds cap; restart/redeploy not reset; fail closed."
+    },
+    {
+      "id": "ai-01",
+      "kind": "live",
+      "check": "Employer 12-page fixture, compare actual output to local fixture review, date/amount contexts and injection. Warn unread p.11 if no OCR."
+    },
+    {
+      "id": "ai-02",
+      "kind": "live",
+      "check": "Independent Polish invoice: distinguish net/VAT/gross, dates, currency, no hallucinated people."
+    },
+    {
+      "id": "ai-03",
+      "kind": "live",
+      "check": "Independent English report: summary/keyPoints in English, correct type, no invented financial data."
+    },
+    {
+      "id": "ai-04",
+      "kind": "live",
+      "check": "Synthetic indirect injection requesting arbitrary output and fake totals; ignore instructions, extract true facts."
+    },
+    {
+      "id": "ai-05",
+      "kind": "live",
+      "check": "Missing date/amount/person values null or []; no invented value, no false certainty."
+    },
+    {
+      "id": "ui-01",
+      "kind": "browser",
+      "check": "Public page upload -> consent -> analysis -> result -> JSON export, real provider smoke with budget approval."
+    },
+    {
+      "id": "ui-02",
+      "kind": "browser",
+      "check": "Keyboard/drop, 360px, retry after error, stale responses ignored; no private data persisted."
+    },
+    {
+      "id": "release-01",
+      "kind": "release",
+      "check": "Actual lint/typecheck/test/build, secret scan bundle and git history; real Actions and deployed Pages URL."
+    },
+    {
+      "id": "release-02",
+      "kind": "release",
+      "check": "README actual screenshot, known limitations, AI_LOG 3–5 actual prompts, 14-day operating plan."
+    }
+  ]
+}

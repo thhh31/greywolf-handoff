@@ -1,0 +1,11 @@
+---
+name: release-security
+description: Review and verify public GitHub Pages release, API proxy, privacy, budget and quality gates. Use before enabling a model, deployment or final acceptance.
+---
+# Release and security
+Read original brief and docs/security.md, evaluation.md. Skeptical review before fixes.
+- Validate actual backend body size and schema, bounded text/pages, exact CORS origin and preflight, generic errors, no raw HTML, secret or PDF logs. Origin is forgeable; rate and global durable quota prevent unbounded provider use. Verify concurrent reservations before calls including retry, fail closed, no auto reset/retry. Confirm current free plan/model, daily and lifetime limits, actual spend estimate, user disclosure, kill switch and 14-day availability plan. No paid resources without approval.
+- Verify no provider key in client source, VITE_* vars, public artifacts, Git history, CI logs or README. Use secret manager, ignored local vars, tracked safe examples. Scan all tracked files/history without printing secrets. If secret ever committed, stop and tell candidate; revoke/rotate before publication, do not simply delete latest file. No original employer PDFs, extracted text or fixture results in public repo.
+- Run npm ci, typecheck, lint, formatting check, Vitest schema + API tests, production build; real parser, browser, quota integration. Local deterministic suite never makes paid calls. Actual model smoke only approved. Verify downloaded JSON against schema, UI from 360px, keyboard, error/empty/loading, no worker/asset 404, real under /repo/ path, no hidden mock.
+- GitHub Actions quality gate lint -> typecheck/test -> build -> Pages upload/deploy on default branch, correct permissions, actual repo base and public API URL. Use official current Pages actions and verify exact actual deploy URL with fresh browser. Backend deployment separate, no key in frontend CI. Candidate approves public repo and host deployment before execution. Do not claim CI green without actual run.
+- Record A1–A12 PASS/FAIL/NOT RUN/DEFERRED and evidence. End-to-end sample time against 30s target. README actual demo, screenshot (independent synthetic PDF), architecture, run/env, limitations, 14-day plan. AI_LOG 3–5 real prompts, actual mistakes/fixes, code walkthrough. No invented outcomes. Candidate submits form manually.

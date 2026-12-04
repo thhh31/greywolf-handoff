@@ -1,0 +1,11 @@
+---
+name: ai-analysis
+description: Implement grounded AI summarization, strict structured extraction, language handling, prompt-injection safeguards and evaluation. Use for model, schema, API and prompt changes.
+---
+# AI analysis
+Read docs/schema.md, security.md, evaluation.md. Use current installed SDK and official provider docs. No framework merely for complexity.
+- Fixed system instructions: summarize actual document in its dominant language, 3–5 sentences, 3–7 grounded key points, exact document schema; missing facts null/[], do not guess. Page content JSON-encoded as untrusted data and never promoted to system instructions. No tools, browsing, arbitrary URLs or side effects.
+- Preserve context: parent agreement vs invoice/annex, net/gross/VAT, amounts per currency and billing period, historical vs actual vs proposed facts, dates and names. Do not sum unrelated currencies or infer unread scanned text. Model cannot choose fileName/pages. Prefer optional per-page evidence where useful; validate actual quote/page association and document limitations. Never claim schema alone guarantees factuality.
+- Use shared strict Zod schema and validate on server + browser. Verify ISO codes/calendar dates, finite numeric values, arrays and cardinality; use supported structured-output model and explicit token/deadline limits. Keep summary language, type enums in Polish as required, keys English. Return a Polish error if model is invalid; exact one retry only for invalid output, budget reserved per attempt, no SDK hidden retry/fallback, no retry after timeout or provider failure. Preserve a whole-request deadline.
+- Model context fits whole actual fixture or return a bounded explicit unsupported-size error; if necessary propose bounded chunk + deterministic dedup/merge, don't silently drop pages. Do not hardcode sample answers or injection phrase filters.
+- Live evaluations require explicit human budget and approval. Compare provided PDF against local-only anchors plus independently generated Polish/English PDFs and synthetic adversarial instructions. Record exact model, prompt version, elapsed time, number of calls, expected vs actual facts and failures. Test missing values, multilingual document, conflicting amounts, injection and page coverage. Never use mock output as live result.
